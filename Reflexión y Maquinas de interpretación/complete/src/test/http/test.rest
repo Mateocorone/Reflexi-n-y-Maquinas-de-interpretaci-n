@@ -1,0 +1,44 @@
+
+GET http://localhost:8080/api/shapes/ping
+
+### Crear un círculo (POST)
+POST http://localhost:8080/api/shapes/compute
+Content-Type: application/json
+
+{
+  "type": "Circle",
+  "params": {
+    "radio": 5,
+    "center": { "x": 0, "y": 0 }
+  }
+}
+
+### Crear un rectángulo (POST)
+POST http://localhost:8080/api/shapes/compute
+Content-Type: application/json
+
+{
+  "type": "Rectangle",
+  "params": {
+    "ancho": 3,
+    "alto": 4,
+    "origin": { "x": 0, "y": 0 }
+  }
+}
+
+### Cargar clase Groovy: Pentágono
+POST http://localhost:8080/api/plugins/groovy
+Content-Type: application/json
+
+{
+  "source": "import com.example.restservice.domain.IShape; class Pentagon implements IShape { double lado; String nombre(){'Pentágono'} double area(){ (5*lado*lado)/(4*Math.tan(Math.PI/5)) } double perimetro(){ 5*lado } }"
+}
+
+### Usar el Pentágono recién cargado
+POST http://localhost:8080/api/shapes/compute
+Content-Type: application/json
+
+{
+  "type": "Pentagon",
+  "params": { "lado": 3 }
+}
